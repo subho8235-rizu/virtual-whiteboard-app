@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+/* ===================================
+   Doraemon Design Tokens
+=================================== */
+:root {
+  --font-sans: 'Nunito', -apple-system, sans-serif;
+
+  /* Doraemon Palette */
+  --dora-blue:      #00A8E8;
+  --dora-blue-dark: #0077B6;
+  --dora-blue-dim:  #0099CC;
+  --dora-blue-bg:   #E0F5FF;
+  --dora-blue-pale: #F0FAFF;
+  --dora-white:     #FFFFFF;
+  --dora-red:       #E84040;
+  --dora-red-light: #FDEAEA;
+  --dora-yellow:    #FFD000;
+  --dora-yellow-bg: #FFF8DC;
+  --dora-black:     #1A1A2E;
+  --dora-gray:      #6B7280;
+  --dora-border:    #BDE8FA;
+
+  /* Mapped tokens */
+  --bg-base:        var(--dora-blue-pale);
+  --bg-card:        var(--dora-white);
+  --bg-sidebar:     var(--dora-blue);
+  --text-primary:   var(--dora-black);
+  --text-secondary: #4A6B7A;
+  --text-muted:     #8AABB8;
+  --text-on-blue:   rgba(255,255,255,0.92);
+  --text-on-blue-muted: rgba(255,255,255,0.6);
+  --border-color:   var(--dora-border);
+  --accent:         var(--dora-blue);
+  --accent-color:   var(--dora-blue);
+
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+  --radius-full:9999px;
+
+  --shadow-sm: 0 2px 8px rgba(0,168,232,0.12);
+  --shadow-md: 0 4px 20px rgba(0,168,232,0.18);
+  --shadow-lg: 0 8px 32px rgba(0,168,232,0.22);
+
+  /* Light mode compat */
+  --bg-primary:   var(--dora-blue-pale);
+  --bg-secondary: var(--dora-white);
+  --bg-tertiary:  var(--dora-blue-bg);
+  --card-bg:      var(--dora-white);
+  --card-shadow:  0 4px 20px rgba(0,168,232,0.15);
+}
+
+[data-theme="dark"] {
+  /* Base backgrounds */
+  --bg-base:        #0A1628;
+  --bg-primary:     #0A1628;
+  --bg-card:        #0F1F35;
+  --bg-secondary:   #0F1F35;
+  --bg-tertiary:    #0D2035;
+  --bg-sidebar:     #003F6B;
+  --card-bg:        #0F1F35;
+  --card-shadow:    0 4px 20px rgba(0,0,0,0.5);
+
+  /* Text */
+  --text-primary:   #E8F4FF;
+  --text-secondary: #7AAEC9;
+  --text-muted:     #4A6B7A;
+
+  /* Doraemon palette overrides */
+  --dora-blue-pale: #0A1628;
+  --dora-blue-bg:   #0D2035;
+  --dora-black:     #E8F4FF;
+  --dora-gray:      #7AAEC9;
+
+  /* Borders */
+  --dora-border:    #1A3A55;
+  --border-color:   #1A3A55;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+
+  color-scheme: dark;
+}
+
+/* Smooth transitions when theme switches */
+*, *::before, *::after {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+/* But NOT transforms, opacity, animations — those should stay snappy */
+button, a, input, div[style*="animation"] {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+/* ===================================
+   Reset & Base
+=================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  overflow: hidden;
+  line-height: 1.5;
+}
+button { font-family: var(--font-sans); }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--dora-border); border-radius: 99px; }
+
+/* ===================================
+   Keyframe Animations
+=================================== */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bellRing {
+  0%,100%  { transform: rotate(0deg); }
+  15%      { transform: rotate(18deg); }
+  30%      { transform: rotate(-16deg); }
+  45%      { transform: rotate(12deg); }
+  60%      { transform: rotate(-8deg); }
+  75%      { transform: rotate(4deg); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-6px); }
+}
+@keyframes pop {
+  0%   { transform: scale(0.85); opacity: 0; }
+  70%  { transform: scale(1.04); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity:0; transform: translateY(16px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes headerDrop { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes cardPop {
+  from { opacity:0; transform: translateY(20px) scale(0.95); }
+  to   { opacity:1; transform: translateY(0) scale(1); }
+}
+@keyframes pulse {
+  0%,100% { opacity:0.7; transform:scale(0.9); }
+  50%     { opacity:1;   transform:scale(1.1); }
+}
+@keyframes bounce {
+  0%,80%,100% { transform:scale(0); }
+  40%         { transform:scale(1); }
+}
+@keyframes shimmerBar {
+  0%   { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
